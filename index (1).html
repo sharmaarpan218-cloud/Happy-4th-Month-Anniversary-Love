@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy 4th Month Anniversary ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow-x:hidden;font-family:'Poppins',sans-serif;color:#fff}
+  body{
+    background: radial-gradient(circle at 20% 20%, #ffd1dc 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, #ff9bb3 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, #ff6b8a 0%, transparent 60%),
+                linear-gradient(135deg,#ffe3ec 0%,#ffb6c1 35%,#ff7aa2 70%,#e63b6b 100%);
+    background-attachment: fixed;
+    min-height:100vh;
+    position:relative;
+  }
+  /* Falling hearts canvas */
+  #fallCanvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+  /* Glow pulse atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;
+    background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.25), transparent 60%);
+    animation:breathe 6s ease-in-out infinite;
+    pointer-events:none;z-index:0;
+  }
+  @keyframes breathe{0%,100%{opacity:.5}50%{opacity:.9}}
+
+  main{
+    position:relative;z-index:2;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:40px 20px;
+  }
+
+  h1{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2.4rem,6vw,5rem);
+    font-weight:700;
+    background:linear-gradient(90deg,#fff,#ffe1ec,#fff,#ffd0dc,#fff);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(255,180,200,.8);
+    animation:shine 4s linear infinite, floaty 5s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px rgba(255,120,160,.6));
+    margin-bottom:24px;
+  }
+  @keyframes shine{to{background-position:200% center}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .subtitle{
+    max-width:640px;font-size:clamp(1rem,1.6vw,1.2rem);
+    line-height:1.7;color:#fff;
+    text-shadow:0 2px 12px rgba(180,40,80,.4);
+    margin-bottom:50px;font-weight:300;
+    animation:fadeUp 1.4s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Heart button */
+  .heart-btn{
+    position:relative;width:220px;height:220px;border:none;background:transparent;
+    cursor:pointer;outline:none;
+    display:flex;align-items:center;justify-content:center;
+    animation:beat 1.4s ease-in-out infinite;
+  }
+  .heart-btn .heart{
+    position:absolute;inset:0;
+    filter:drop-shadow(0 0 30px #ff5e8a) drop-shadow(0 0 60px #ff8aac);
+  }
+  .heart-btn .heart svg{width:100%;height:100%}
+  .heart-btn span{
+    position:relative;z-index:2;
+    font-family:'Poppins',sans-serif;font-weight:600;
+    color:#fff;font-size:1.05rem;
+    text-shadow:0 2px 10px rgba(120,0,40,.6);
+    letter-spacing:.5px;
+  }
+  .heart-btn::after{
+    content:"";position:absolute;inset:-20px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,180,200,.5),transparent 70%);
+    animation:glowPulse 2s ease-in-out infinite;z-index:0;
+  }
+  @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.08)}50%{transform:scale(.98)}75%{transform:scale(1.05)}}
+  @keyframes glowPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.25);opacity:1}}
+  .heart-btn:hover{animation-play-state:paused;transform:scale(1.08);transition:transform .4s ease}
+
+  /* Music toggle */
+  .music-toggle{
+    position:fixed;top:20px;right:20px;z-index:10;
+    background:rgba(255,255,255,.2);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.4);
+    color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;
+    font-size:.9rem;transition:all .3s ease;
+  }
+  .music-toggle:hover{background:rgba(255,255,255,.35);transform:scale(1.05)}
+
+  /* Overlay */
+  .overlay{
+    position:fixed;inset:0;z-index:50;
+    background:radial-gradient(circle at center, rgba(255,100,140,.4), rgba(60,0,30,.85));
+    backdrop-filter:blur(12px);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .overlay.active{display:flex;animation:fadeIn .6s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  .card{
+    max-width:520px;width:100%;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:24px;
+    padding:50px 30px;text-align:center;
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    box-shadow:0 20px 60px rgba(255,80,130,.4),inset 0 0 30px rgba(255,255,255,.15);
+    position:relative;
+  }
+  .card .msg{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.6rem,3.5vw,2.4rem);
+    color:#fff;line-height:1.4;min-height:120px;
+    display:flex;align-items:center;justify-content:center;
+    text-shadow:0 0 20px rgba(255,150,180,.8);
+  }
+  .msg.show{animation:msgIn 1s ease forwards}
+  @keyframes msgIn{
+    0%{opacity:0;transform:translateY(30px) scale(.9)}
+    60%{opacity:1;transform:translateY(-8px) scale(1.02)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .card .progress{
+    margin-top:30px;font-size:.85rem;color:rgba(255,255,255,.85);letter-spacing:1px;
+  }
+  .card .controls{
+    margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  }
+  .card button{
+    background:linear-gradient(135deg,#ff5e8a,#ff8fb1);
+    color:#fff;border:none;padding:10px 22px;border-radius:999px;
+    cursor:pointer;font-weight:600;font-size:.9rem;
+    box-shadow:0 8px 20px rgba(255,80,130,.5);
+    transition:transform .2s ease;
+  }
+  .card button:hover{transform:translateY(-2px) scale(1.04)}
+  .card button.ghost{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4)}
+
+  /* Sparkle burst */
+  .sparkle{
+    position:fixed;pointer-events:none;font-size:24px;z-index:40;
+    animation:burst 1s ease-out forwards;
+  }
+  @keyframes burst{
+    0%{transform:translate(-50%,-50%) scale(.3);opacity:1}
+    100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.5);opacity:0}
+  }
+
+  footer{position:relative;z-index:2;text-align:center;padding:20px;color:#fff;opacity:.75;font-size:.85rem}
+</style>
+</head>
+<body>
+<canvas id="fallCanvas"></canvas>
+
+<button class="music-toggle" id="musicBtn">🎵 Play Music</button>
+
+<main>
+  <h1>Happy 4th Month Anniversary ❤️</h1>
+  <p class="subtitle">Every day with you feels magical. Thank you for making my life beautiful, peaceful, and full of love ❤️</p>
+
+  <button class="heart-btn" id="heartBtn" aria-label="Click my heart">
+    <div class="heart">
+      <svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffd1dc"/>
+            <stop offset="50%" stop-color="#ff5e8a"/>
+            <stop offset="100%" stop-color="#c2185b"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#hg)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+      </svg>
+    </div>
+    <span>Click My Heart 💖</span>
+  </button>
+</main>
+
+<footer>Made with 💖 just for you</footer>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <div class="msg" id="msg"></div>
+    <div class="progress" id="progress"></div>
+    <div class="controls">
+      <button id="nextBtn">Next 💕</button>
+      <button id="closeBtn" class="ghost">Close</button>
+    </div>
+  </div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_864e1a2c33.mp3?filename=romantic-piano-12166.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* =============== Falling hearts / sparkles =============== */
+const canvas=document.getElementById('fallCanvas');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();addEventListener('resize',resize);
+
+const EMOJIS=['❤️','💖','💕','💗','✨','🌸','💞','🌹','💘'];
+let particles=[];
+let spawnRate=2;
+
+function spawn(n=1){
+  for(let i=0;i<n;i++){
+    particles.push({
+      x:Math.random()*W,
+      y:-30,
+      vy:1+Math.random()*2.5,
+      vx:(Math.random()-.5)*1.2,
+      size:14+Math.random()*22,
+      rot:Math.random()*Math.PI*2,
+      vr:(Math.random()-.5)*.05,
+      emoji:EMOJIS[Math.floor(Math.random()*EMOJIS.length)],
+      alpha:.7+Math.random()*.3
+    });
+  }
+}
+
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<spawnRate;i++) spawn();
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+    ctx.save();
+    ctx.globalAlpha=p.alpha;
+    ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    ctx.font=p.size+'px serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(p.emoji,0,0);
+    ctx.restore();
+  });
+  particles=particles.filter(p=>p.y<H+40);
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* =============== Heart button + messages =============== */
+const messages=[
+  "You are my favorite person ❤️",
+  "I fall for you more every single day 💕",
+  "Your smile is my peace ✨",
+  "Thank you for staying beside me 🥺❤️",
+  "You make my world beautiful 🌍💖",
+  "Forever starts with you 💍",
+  "I love you endlessly ❤️",
+  "You are my happiest place 🫶",
+  "Every memory with you is special 💫",
+  "My heart feels complete with you ❤️"
+];
+let idx=0;
+const overlay=document.getElementById('overlay');
+const msgEl=document.getElementById('msg');
+const progressEl=document.getElementById('progress');
+const heartBtn=document.getElementById('heartBtn');
+const nextBtn=document.getElementById('nextBtn');
+const closeBtn=document.getElementById('closeBtn');
+
+function showMsg(){
+  msgEl.classList.remove('show');
+  void msgEl.offsetWidth;
+  msgEl.textContent=messages[idx];
+  msgEl.classList.add('show');
+  progressEl.textContent=`${idx+1} / ${messages.length}`;
+}
+
+heartBtn.addEventListener('click',(e)=>{
+  burst(e.clientX,e.clientY);
+  spawnRate=6;
+  idx=0;
+  overlay.classList.add('active');
+  showMsg();
+});
+
+nextBtn.addEventListener('click',()=>{
+  idx=(idx+1)%messages.length;
+  showMsg();
+  // small sparkle burst on overlay center
+  const r=document.querySelector('.card').getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,12);
+});
+
+closeBtn.addEventListener('click',()=>{
+  overlay.classList.remove('active');
+  spawnRate=2;
+});
+
+/* =============== Sparkle burst =============== */
+function burst(x,y,count=24){
+  const items=['✨','💖','❤️','💕','🌸'];
+  for(let i=0;i<count;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.textContent=items[Math.floor(Math.random()*items.length)];
+    s.style.left=x+'px';s.style.top=y+'px';
+    const ang=Math.random()*Math.PI*2;
+    const dist=60+Math.random()*140;
+    s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    s.style.fontSize=(16+Math.random()*22)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+}
+
+/* =============== Music toggle =============== */
+const bgm=document.getElementById('bgm');
+const musicBtn=document.getElementById('musicBtn');
+bgm.volume=.5;
+let playing=false;
+musicBtn.addEventListener('click',async()=>{
+  try{
+    if(playing){bgm.pause();musicBtn.textContent='🎵 Play Music';playing=false}
+    else{await bgm.play();musicBtn.textContent='⏸ Pause Music';playing=true}
+  }catch(err){musicBtn.textContent='🔇 Music unavailable'}
+});
+</script>
+</body>
+</html>
